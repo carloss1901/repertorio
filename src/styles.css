@@ -44,10 +44,28 @@
 .dark-mode, .dark-mode body { background:#111319; }
 .settings-panel { position:fixed; z-index:16; right:16px; bottom:76px; width:220px; padding:15px; border:1px solid var(--line); border-radius:13px; background:#fff; box-shadow:0 12px 30px rgba(20,28,48,.18); color:var(--ink); }.settings-panel-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }.settings-panel-header strong { font-size:13px; }.settings-panel-header button { border:0; background:transparent; color:#8992a1; font-size:22px; line-height:1; }.settings-panel > span { display:block; color:#8992a1; font-size:10px; margin-bottom:9px; }.settings-font-controls { display:flex; align-items:center; justify-content:space-between; gap:8px; }.settings-font-controls button { width:34px; height:30px; border:1px solid var(--line); border-radius:7px; background:#fff; color:var(--coral-dark); font-size:12px; }.settings-font-controls strong { font:600 11px 'IBM Plex Mono'; color:var(--ink); }
 .songbook-app.dark .settings-panel { background:#1c2028; border-color:var(--line); }.songbook-app.dark .settings-panel-header button,.songbook-app.dark .settings-panel > span { color:#a0a8b6; }.songbook-app.dark .settings-font-controls button { background:#20242c; border-color:#3b404c; color:#f09589; }
+.lyrics-exit { display:flex; align-items:center; gap:6px; margin-left:auto; border:0; background:transparent; color:#8992a1; font-size:11px; }.lyrics-exit:hover { color:var(--coral-dark); }
+.lyrics-mode .theme-toggle { margin-left:18px; }
+.lyrics-mode .song-list-sidebar { display:none; }
+.lyrics-mode .songbook-layout { display:block; max-width:none; }
+.lyrics-mode .song-page { max-width:1180px; padding:44px 7vw 70px; }
+.lyrics-mode .song-controls { display:none; }
+.lyrics-mode .lyrics-card { margin-top:30px; width:100%; }
+.lyrics-mode .lyrics-sheet { padding:34px 30px 50px; }
+.lyrics-mode .mobile-bottom { display:none; }
+.songbook-app.dark .lyrics-exit { color:#a0a8b6; }
+.lyrics-card.lyrics-only .chord-line { line-height:1.75; }
+.lyrics-card.lyrics-only .lyric-section h3 { margin-bottom:16px; }
 @media (max-width:680px) {
   .theme-toggle { order:1; margin-left:0; }
   .header-brand { order:2; }
   .mobile-menu-button { order:3; margin-left:auto; }
+  .lyrics-exit { order:4; margin-left:auto; font-size:0; }
+  .lyrics-exit svg { width:19px; height:19px; }
+  .lyrics-mode .song-page { padding:25px 16px 35px; }
+  .lyrics-mode .song-heading { margin-top:0; }
+  .lyrics-mode .lyrics-card { margin-top:20px; }
+  .lyrics-mode .lyrics-sheet { padding:25px 16px 35px; }
 }
 .home-page-shell { max-width:860px; width:100%; margin:0 auto; padding:66px 46px 80px; }
 .home-screen { width:100%; }
