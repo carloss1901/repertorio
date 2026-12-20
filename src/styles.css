@@ -353,3 +353,108 @@ body { background:var(--bg); overflow-x:hidden; }
 .settings-panel { background:#0d2a20; border-color:#285844; }
 .toast { background:#572c2b; border-color:#d24f4a; }
 .songbook-app.dark .lyrics-card { background:linear-gradient(135deg, #050f0b, #030a07); }
+
+/* Paletas finales para los dos temas de la aplicación. */
+:root {
+  --ink: #17382a;
+  --muted: #718077;
+  --line: #ddd3c4;
+  --bg: #f3eee5;
+  --white: #fffaf2;
+  --coral: #c9675d;
+  --coral-dark: #a93632;
+  --navy: #0b2a1d;
+  --pine-header: #0b2a1d;
+  --pine-card: #fffaf2;
+  --pine-hover: #f1e7d8;
+  --gold: #b8770b;
+  --gold-soft: #c99024;
+  --cream: #fffaf2;
+}
+
+body { background:#f3eee5; }
+.songbook-app { background:#f3eee5; color:#17382a; }
+.app-header { background:rgba(255,252,246,.97); border-color:#ddd3c4; }
+.header-brand { color:#17382a; }
+.mobile-menu-button { color:#285442; }
+.theme-toggle { background:#fffaf2; border-color:#ddd3c4; color:#285442; }
+.songbook-layout { background:#f3eee5; }
+.song-list-sidebar { background:linear-gradient(180deg, #0b2f21, #09271c); border-color:#285844; }
+.sidebar-title h2,.song-list-copy strong { color:#fffaf2; }
+.sidebar-title button { background:#a93632; border-color:#c9675d; color:#fffaf2; }
+.collection-tabs { border-color:#38604d; }
+.collection-tabs button { color:#d7dfd8; }
+.collection-tabs button.selected { color:#f1d28a; border-color:#e18476; }
+.collection-tabs span { background:#f1eadf; color:#17382a; }
+.song-list-item { background:rgba(255,255,255,.06); border-color:#38604d; color:#eaf0e9; }
+.song-list-item:hover { background:rgba(255,255,255,.12); border-color:#75a086; }
+.song-list-item.selected { background:linear-gradient(135deg,#b13e3a,#8f2f2e); border-color:#f1d28a; }
+.song-list-icon { background:#e7eee9; color:#285442; }
+.selected .song-list-icon { background:#ffe1d9; color:#a93632; }
+.song-list-copy small,.song-key { color:#c9d5cc; }
+.sidebar-note { background:rgba(255,255,255,.12); border-color:#e2b95d; }
+.song-heading h1 { color:#17382a; }
+.song-heading p { color:#718077; }
+.round-action { background:#fffaf2; border-color:#ddd3c4; color:#587064; }
+.round-action:hover,.round-action.liked { background:#f1e7d8; border-color:#b8770b; color:#a36a08; }
+.song-controls { background:#fffaf2; border-color:#ddd3c4; box-shadow:0 8px 20px rgba(81,61,35,.08); }
+.control-group > span,.control-toggle,.font-control span { color:#718077; }
+.control-group button,.font-control button { background:#fffaf2; border-color:#d8cdbd; color:#17382a; }
+.control-group strong { color:#a36a08; }
+.control-toggle:hover,.control-toggle.on { color:#a93632; }
+.lyrics-card { background:#fbf8f1; border-color:#ddd3c4; box-shadow:0 12px 28px rgba(81,61,35,.1); }
+.lyrics-sheet { background:#fbf8f1; }
+.chord-line,.lyrics { color:#19251f; }
+.chords { color:#b8770b; text-shadow:none; }
+.lyric-section h3 { color:#c9675d; text-shadow:none; }
+.end-mark { color:#c99024; }
+.home-song-card,.home-song-card.card-0,.home-song-card.card-1,.home-song-card.card-2,.home-song-card.card-3,.home-song-card.card-4 { background:linear-gradient(135deg,#123b2b,#0d2d21); border-color:#38604d; }
+.home-card-title { color:#fffaf2; }
+.home-card-artist { color:#c9d5cc; }
+.mobile-bottom { background:rgba(255,252,246,.97); border-color:#ddd3c4; }
+.settings-panel { background:#fffaf2; border-color:#ddd3c4; color:#17382a; }
+.home-intro h1 { color:#17382a; }
+.home-intro h1 em { color:#c9675d; }
+.home-intro p { color:#718077; }
+
+.songbook-app.dark {
+  --ink: #fff8ea;
+  --muted: #a9c0b4;
+  --line: #234735;
+  --bg: #040d0a;
+  --white: #081a13;
+  --coral: #e18476;
+  --coral-dark: #c84743;
+  --navy: #06150f;
+  --pine-header: #06150f;
+  --pine-card: #081a13;
+  --pine-hover: #102c20;
+  --gold: #e2b95d;
+  --gold-soft: #f1d28a;
+  --cream: #fff8ea;
+  background:#040d0a;
+}
+.songbook-app.dark .app-header { background:rgba(6,21,15,.98); border-color:#234735; }
+.songbook-app.dark .songbook-layout { background:#040d0a; }
+.songbook-app.dark .song-list-sidebar { background:linear-gradient(180deg,#06150f,#040d0a); border-color:#234735; }
+.songbook-app.dark .home-intro h1 { color:#fff8ea; }
+.songbook-app.dark .home-intro h1 em { color:#e18476; }
+.songbook-app.dark .home-intro p { color:#a9c0b4; }
+.songbook-app.dark .home-song-card,
+.songbook-app.dark .home-song-card.card-0,
+.songbook-app.dark .home-song-card.card-1,
+.songbook-app.dark .home-song-card.card-2,
+.songbook-app.dark .home-song-card.card-3,
+.songbook-app.dark .home-song-card.card-4 { background:linear-gradient(135deg,#0a2118,#07170f); border-color:#234735; color:#fff8ea; }
+.songbook-app.dark .home-song-card:hover { background:#102c20; border-color:#47765b; }
+.songbook-app.dark .home-card-title { color:#fff8ea; }
+.songbook-app.dark .home-card-artist { color:#a9c0b4; }
+.songbook-app.dark .home-card-key,.songbook-app.dark .home-card-arrow { color:#f1d28a; }
+.songbook-app.dark .song-heading h1 { color:#fff8ea; }
+.songbook-app.dark .song-controls { background:linear-gradient(135deg,#0a2118,#07170f); border-color:#234735; }
+.songbook-app.dark .lyrics-card { background:linear-gradient(135deg,#050f0b,#030a07); border-color:#234735; }
+.songbook-app.dark .lyrics-sheet { background:transparent; }
+.songbook-app.dark .chord-line,.songbook-app.dark .lyrics { color:#f6f0e4; }
+.songbook-app.dark .chords { color:#f2c75f; }
+.songbook-app.dark .lyric-section h3 { color:#e18476; }
+.songbook-app.dark .mobile-bottom { background:rgba(6,21,15,.98); border-color:#234735; }

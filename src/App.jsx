@@ -1,5 +1,5 @@
 ﻿import { useEffect, useState } from 'react'
-import { ArrowLeft, BookOpen, ChevronRight, Menu, Minus, Music2, Plus, Share2, SlidersHorizontal, Sparkles } from 'lucide-react'
+import { ArrowLeft, BookOpen, ChevronRight, Menu, Minus, Moon, Music2, Plus, Share2, SlidersHorizontal, Sparkles, Sun } from 'lucide-react'
 
 const songs = [
   { title: 'Luz en el portal', artist: 'Villancicos', key: 'G', tags: ['Navidad', 'Fácil'], tone: 'G' },
@@ -79,29 +79,44 @@ const decidedSections = [
 
 const halleSections = [
   { label: 'VERSO 1', lines: [
-    { chords: '', text: 'Hallé un buen amigo, mi amado Salvador' },
-    { chords: '', text: 'Contaré lo que Él ha hecho para mí' },
-    { chords: '', text: 'Hallándome perdido, indigno pecador' },
-    { chords: '', text: 'Me salvó y hoy me guarda para sí' },
+    { chords: 'C' + ' '.repeat(23) + 'F' + ' '.repeat(11) + 'C', text: 'Hallé un buen amigo, mi amado Salvador' },
+    { chords: ' '.repeat(21) + 'Am' + ' '.repeat(9) + 'Dm G7', text: 'Contaré lo que Él ha hecho para mí' },
+    { chords: 'C' + ' '.repeat(19) + 'F' + ' '.repeat(12) + 'C', text: 'Hallándome perdido, indigno pecador' },
+    { chords: '   Am' + ' '.repeat(13) + 'G' + ' '.repeat(11) + 'C', text: 'Me salvó y hoy me guarda para sí' },
   ] },
   { label: 'CORO', lines: [
-    { chords: '', text: 'Me salva del pecado, y me guarda del mal' },
-    { chords: '', text: 'Promete estar conmigo hasta el fin' },
-    { chords: '', text: 'Aleluya, Él consuela mi tristeza' },
-    { chords: '', text: 'Me quita todo afán' },
-    { chords: '', text: 'Grandes cosas Cristo ha hecho para mí' },
+    { chords: '   F' + ' '.repeat(22) + 'C', text: 'Me salva del pecado, y me guarda del mal' },
+    { chords: 'G' + ' '.repeat(4) + 'Am' + ' '.repeat(24) + 'Dm', text: 'Promete estar conmigo hasta el fin' },
+    { chords: ' '.repeat(12) + 'C', text: 'Aleluya, Él consuela mi tristeza' },
+    { chords: '   F' + ' '.repeat(12) + 'C', text: 'Me quita todo afán' },
+    { chords: ' '.repeat(8) + 'Am' + ' '.repeat(14) + 'G', text: 'Grandes cosas Cristo ha hecho para mí' },
+  ] },
+  { label: '', lines: [
+    { chords: 'Am  C/E  F', text: '' },
   ] },
   { label: 'VERSO 2', lines: [
-    { chords: '', text: 'Yo sé que Jesucristo muy pronto volverá' },
-    { chords: '', text: 'Y entretanto me prepara un lugar' },
-    { chords: '', text: 'En la casa de mi Padre, mansión de luz y paz' },
-    { chords: '', text: 'Donde el creyente fiel con Él ha de morar' },
+    { chords: 'C' + ' '.repeat(23) + 'F' + ' '.repeat(11) + 'C', text: 'Yo sé que Jesucristo muy pronto volverá' },
+    { chords: ' '.repeat(21) + 'Am' + ' '.repeat(9) + 'Dm G7', text: 'Y entretanto me prepara un lugar' },
+    { chords: 'C' + ' '.repeat(26) + 'F' + ' '.repeat(13) + 'C', text: 'En la casa de mi Padre, mansión de luz y paz' },
+    { chords: '   Am' + ' '.repeat(13) + 'G' + ' '.repeat(20) + 'C', text: 'Donde el creyente fiel con Él ha de morar' },
+  ] },
+  { label: 'CORO', lines: [
+    { chords: '   F' + ' '.repeat(22) + 'C', text: 'Llegando a la gloria, ningún pesa tendré' },
+    { chords: 'G' + ' '.repeat(4) + 'Am' + ' '.repeat(24) + 'Dm', text: 'Contemplaré su rostro siempre allí' },
+    { chords: ' '.repeat(12) + 'C', text: 'Aleluya, con los santos redimidos' },
+    { chords: '   F' + ' '.repeat(12) + 'C', text: 'Gozoso cantaré' },
+    { chords: ' '.repeat(8) + 'Am' + ' '.repeat(14) + 'G', text: 'Grandes cosas Cristo ha hecho para mí' },
+    { chords: 'A  Ab  G  F#   (bajada cromática)', text: '' },
+    { chords: ' '.repeat(8) + 'F' + ' '.repeat(15) + 'G', text: 'Grandes cosas Cristo ha hecho para mí' },
+  ] },
+  { label: '', lines: [
+    { chords: 'F - C - Am - C - F - C | Am - G - F', text: '' },
   ] },
   { label: 'VERSO 3', lines: [
-    { chords: '', text: 'Jesús jamás me falta, jamás me dejará' },
-    { chords: '', text: 'Es mi fuerte y poderoso protector' },
-    { chords: '', text: 'Del mundo yo me aparto y de la vanidad' },
-    { chords: '', text: 'Para consagrar mi vida a mi Señor' },
+    { chords: 'C' + ' '.repeat(23) + 'F' + ' '.repeat(11) + 'C', text: 'Jesús jamás me falta, jamás me dejará' },
+    { chords: ' '.repeat(21) + 'Am' + ' '.repeat(9) + 'Dm G7', text: 'Es mi fuerte y poderoso protector' },
+    { chords: 'C' + ' '.repeat(25) + 'F' + ' '.repeat(6) + 'C', text: 'Del mundo yo me aparto y de la vanidad' },
+    { chords: '   Am' + ' '.repeat(13) + 'G' + ' '.repeat(11) + 'C', text: 'Para consagrar mi vida a mi Señor' },
   ] },
 ]
 
@@ -176,6 +191,7 @@ function App() {
   const [mobileMenu, setMobileMenu] = useState(false)
   const [sidebarHidden, setSidebarHidden] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
+  const [darkMode, setDarkMode] = useState(() => window.localStorage.getItem('villancicos-theme') === 'dark')
   const [toast, setToast] = useState('')
   useEffect(() => {
     const syncSongFromUrl = () => { setIsHome(window.location.hash === '#inicio'); setActiveSong(songFromLocation()) }
@@ -184,6 +200,10 @@ function App() {
     if (!window.location.hash) window.history.replaceState(null, '', `#${slugify(songs[0].title)}`)
     return () => { window.removeEventListener('hashchange', syncSongFromUrl); window.removeEventListener('popstate', syncSongFromUrl) }
   }, [])
+  useEffect(() => {
+    window.localStorage.setItem('villancicos-theme', darkMode ? 'dark' : 'light')
+    document.documentElement.classList.toggle('dark-mode', darkMode)
+  }, [darkMode])
   const activeSections = activeSong.title === 'He decidido seguir a Cristo' ? decidedSections : activeSong.title === 'Hallé un Buen Amigo' ? halleSections : activeSong.title === 'Cuando Allá Se Pase Lista' ? listaSections : sections
   const notify = (message) => { setToast(message); window.setTimeout(() => setToast(''), 2200) }
   const selectSong = (song) => { setActiveSong(song); setIsHome(false); setMobileMenu(false); setTranspose(0); window.history.pushState(null, '', `#${slugify(song.title)}`); window.scrollTo({ top: 0, behavior: 'smooth' }) }
@@ -193,11 +213,12 @@ function App() {
 
   const toggleSidebar = () => { if (window.innerWidth <= 680) setMobileMenu((value) => !value); else setSidebarHidden((value) => !value) }
 
-  return <div className={`songbook-app ${!showChords ? 'lyrics-mode' : ''} ${sidebarHidden ? 'sidebar-hidden' : ''}`}>
+  return <div className={`songbook-app ${darkMode ? 'dark' : ''} ${!showChords ? 'lyrics-mode' : ''} ${sidebarHidden ? 'sidebar-hidden' : ''}`}>
     <header className="app-header">
       <div className="header-brand"><span className="brand-mark">✦</span><span>villancicos<span className="brand-dot">.</span></span></div>
       <button className="mobile-menu-button" onClick={toggleSidebar} aria-label="Mostrar u ocultar canciones"><Menu size={21} /></button>
       {!showChords && <div className="lyrics-mode-actions"><div className="lyrics-font-controls"><button onClick={() => setFontScale((value) => Math.max(14, value - 2))} aria-label="Reducir tamaño de letra">A−</button><button onClick={() => setFontScale((value) => Math.min(30, value + 2))} aria-label="Aumentar tamaño de letra">A+</button></div><button className="lyrics-exit" onClick={() => setShowChords(true)}><ArrowLeft size={16} /> <span>Volver a acordes</span></button></div>}
+      <button className="theme-toggle" onClick={() => setDarkMode((value) => !value)} aria-label={darkMode ? 'Activar modo claro' : 'Activar modo oscuro'}>{darkMode ? <Sun size={19} /> : <Moon size={19} />}</button>
     </header>
     <div className="songbook-layout">
       <aside className={`song-list-sidebar ${mobileMenu ? 'open' : ''}`}>
