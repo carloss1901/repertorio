@@ -110,3 +110,246 @@
   .home-song-card { min-height:130px; padding:17px; }
   .home-card-icon { margin-bottom:13px; width:33px; height:33px; }
 }
+
+/* Tema navideño tradicional: la paleta se concentra aquí para poder revertirla fácilmente. */
+:root {
+  --ink: #f6f1e7;
+  --muted: #c9c0b2;
+  --line: #355244;
+  --bg: #0d1713;
+  --white: #183126;
+  --coral: #d98976;
+  --coral-dark: #a93e3b;
+  --navy: #112019;
+  --pine-header: #112019;
+  --pine-card: #183126;
+  --pine-hover: #214234;
+  --gold: #e2b95d;
+  --gold-soft: #f1d28a;
+  --cream: #f6f1e7;
+}
+
+body { background:var(--bg); color:var(--cream); }
+.songbook-app { background:var(--bg); color:var(--cream); }
+.app-header {
+  background:rgba(17,32,25,.96);
+  border-color:var(--line);
+  box-shadow:0 8px 24px rgba(0,0,0,.12);
+  overflow:hidden;
+}
+.app-header::after {
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  height:2px;
+  background:linear-gradient(90deg, transparent 0%, var(--gold) 16%, transparent 25%, var(--coral) 48%, transparent 57%, var(--gold-soft) 78%, transparent 88%);
+  opacity:.55;
+  pointer-events:none;
+}
+.header-brand { color:var(--cream); }
+.brand-mark,.brand-dot { color:var(--coral); }
+.mobile-menu-button,.theme-toggle { color:var(--muted); }
+.theme-toggle { border-color:var(--line); background:rgba(24,49,38,.75); }
+.theme-toggle:hover { color:var(--gold-soft); border-color:var(--gold); }
+.header-search input { color:var(--cream); }
+.header-search input::placeholder { color:var(--muted); }
+
+.songbook-layout { background:var(--bg); }
+.song-list-sidebar {
+  background:var(--pine-header);
+  border-color:var(--line);
+}
+.eyebrow,.song-label,.sheet-kicker { color:var(--gold-soft); }
+.sidebar-title h2 { color:var(--cream); }
+.sidebar-title button {
+  color:var(--gold-soft);
+  background:var(--pine-card);
+  border-color:var(--line);
+}
+.sidebar-title button:hover { background:var(--pine-hover); border-color:var(--gold); }
+.collection-tabs { border-color:var(--line); }
+.collection-tabs button { color:var(--muted); }
+.collection-tabs button.selected { color:var(--gold-soft); border-color:var(--gold); }
+.collection-tabs span { background:#214234; color:var(--cream); }
+.song-list-item {
+  color:var(--muted);
+  background:var(--pine-card);
+  border-color:var(--line);
+  box-shadow:0 2px 8px rgba(0,0,0,.12);
+}
+.song-list-item:hover { background:var(--pine-hover); border-color:#567966; }
+.song-list-item.selected { background:#3c211f; border-color:#a4564e; color:var(--gold-soft); }
+.song-list-icon { background:#214234; color:var(--gold); }
+.selected .song-list-icon { background:#65322f; color:var(--gold-soft); }
+.song-list-copy strong { color:var(--cream); }
+.selected .song-list-copy strong { color:var(--cream); }
+.song-list-copy small,.song-key { color:var(--muted); }
+.sidebar-note { background:#213b2d; color:var(--gold-soft); border:1px solid var(--line); }
+.sidebar-note strong { color:var(--cream); }
+.sidebar-note small { color:var(--muted); }
+
+.song-page,.home-page-shell { color:var(--cream); }
+.song-heading h1 { color:var(--cream); }
+.song-heading p,.home-intro p { color:var(--muted); }
+.round-action {
+  background:var(--pine-card);
+  border-color:var(--line);
+  color:var(--muted);
+}
+.round-action:hover,.round-action.liked { color:var(--gold-soft); border-color:var(--gold); background:var(--pine-hover); }
+.song-controls {
+  background:var(--pine-card);
+  border-color:var(--line);
+  color:var(--muted);
+  box-shadow:0 8px 20px rgba(0,0,0,.12);
+}
+.control-group > span { color:var(--muted); }
+.control-group button,.font-control button {
+  background:#214234;
+  border-color:#567966;
+  color:var(--cream);
+}
+.control-group button:hover,.font-control button:hover { background:#2d5541; border-color:var(--gold); }
+.control-group strong { color:var(--gold-soft); }
+.control-divider { background:var(--line); }
+.control-toggle,.notation-toggle { color:var(--muted); }
+.control-toggle:hover,.notation-toggle:hover,.control-toggle.on,.notation-toggle.on { color:var(--gold-soft); }
+.notation-toggle span { background:#3c211f; color:var(--gold-soft); }
+.font-control span { color:var(--gold-soft); }
+
+.lyrics-card {
+  background:var(--pine-card);
+  border-color:var(--line);
+  box-shadow:0 12px 28px rgba(0,0,0,.14);
+}
+.lyrics-card-top { border-color:var(--line); }
+.lyrics-card-top p { color:var(--muted); }
+.lyrics-sheet { background:var(--pine-card); }
+.song-meta-line { color:var(--muted); border-color:var(--line); }
+.song-meta-line strong { color:var(--cream); }
+.lyric-section h3 { color:var(--coral); }
+.chord-line { color:var(--cream); }
+.chords { color:var(--gold); }
+.lyrics { color:var(--cream); }
+.note-text { color:var(--gold-soft); }
+.end-mark { color:var(--gold-soft); }
+.song-navigation button { color:var(--muted); }
+.song-navigation button:last-child { color:var(--gold-soft); }
+
+.home-intro .eyebrow { color:var(--gold-soft); }
+.home-intro h1 { color:var(--cream); }
+.home-intro h1 em { color:var(--coral); }
+.home-song-card,
+.home-song-card.card-0,
+.home-song-card.card-1,
+.home-song-card.card-2,
+.home-song-card.card-3,
+.home-song-card.card-4 {
+  background:var(--pine-card);
+  border-color:var(--line);
+  color:var(--cream);
+  box-shadow:0 8px 18px rgba(0,0,0,.12);
+}
+.home-song-card:hover { background:var(--pine-hover); border-color:#567966; box-shadow:0 12px 25px rgba(0,0,0,.2); }
+.home-card-icon { background:#214234; color:var(--gold); }
+.home-card-title { color:var(--cream); }
+.home-card-artist { color:var(--muted); }
+.home-card-key { color:var(--gold); }
+.home-card-arrow { color:var(--gold-soft); }
+
+.mobile-bottom { background:rgba(17,32,25,.97); border-color:var(--line); }
+.mobile-bottom button { color:var(--muted); }
+.mobile-bottom button.active { color:var(--gold-soft); }
+.settings-panel { background:var(--pine-card); border-color:var(--line); color:var(--cream); }
+.settings-panel-header button,.settings-panel > span { color:var(--muted); }
+.settings-font-controls button { background:#214234; border-color:#567966; color:var(--gold-soft); }
+.settings-font-controls strong { color:var(--cream); }
+.toast { background:#3c211f; color:var(--cream); border:1px solid #a4564e; }
+
+.songbook-app.dark {
+  --ink: #f6f1e7;
+  --muted: #c9c0b2;
+  --line: #355244;
+  --bg: #0d1713;
+  --white: #183126;
+  --coral: #d98976;
+  --coral-dark: #a93e3b;
+  --navy: #112019;
+}
+.songbook-app.dark .app-header,.songbook-app.dark .song-list-sidebar { background:var(--pine-header); border-color:var(--line); }
+.songbook-app.dark .song-list-item,.songbook-app.dark .lyrics-card,.songbook-app.dark .song-controls,.songbook-app.dark .round-action,.songbook-app.dark .sidebar-title button { background:var(--pine-card); border-color:var(--line); }
+.songbook-app.dark .song-list-item.selected { background:#3c211f; border-color:#a4564e; }
+.songbook-app.dark .song-list-copy strong,.songbook-app.dark .song-heading h1,.songbook-app.dark .control-group strong,.songbook-app.dark .lyrics { color:var(--cream); }
+.songbook-app.dark .song-list-copy small,.songbook-app.dark .breadcrumbs,.songbook-app.dark .song-heading p { color:var(--muted); }
+.songbook-app.dark .lyrics-sheet { background:var(--pine-card); }
+.songbook-app.dark .chords { color:var(--gold); }
+
+button:focus-visible,
+input:focus-visible { outline:2px solid var(--gold-soft); outline-offset:3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior:auto !important; transition-duration:.01ms !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; }
+}
+
+/* Ajuste cromático según la referencia navideña: verde pino profundo, crema, dorado y vino. */
+:root {
+  --ink: #fff8ea;
+  --muted: #a9c0b4;
+  --line: #234735;
+  --bg: #040d0a;
+  --white: #081a13;
+  --coral: #e18476;
+  --coral-dark: #c84743;
+  --navy: #06150f;
+  --pine-header: #06150f;
+  --pine-card: #081a13;
+  --pine-hover: #102c20;
+  --gold: #e2b95d;
+  --gold-soft: #f1d28a;
+  --cream: #fff8ea;
+}
+
+body { background:var(--bg); overflow-x:hidden; }
+.songbook-app { background:var(--bg); }
+.app-header { background:rgba(6,21,15,.98); border-color:#234735; }
+.app-header::after { background:linear-gradient(90deg, transparent, var(--gold) 17%, transparent 28%, var(--coral) 50%, transparent 62%, var(--gold-soft) 82%, transparent); opacity:.72; }
+.songbook-layout { background:transparent; width:100%; min-width:0; }
+.song-list-sidebar { background:linear-gradient(180deg, #06150f, #040d0a); border-color:#234735; }
+.song-list-sidebar,.song-page,.home-page-shell { min-width:0; }
+.header-brand { flex:0 0 auto; white-space:nowrap; }
+.song-list-item { background:linear-gradient(135deg, #0a2118, #07170f); border-color:#234735; }
+.song-list-item:hover { background:#102c20; border-color:#47765b; }
+.song-list-item.selected { background:linear-gradient(135deg, #572c2b, #3d2424); border-color:#d24f4a; }
+.song-list-icon { background:#dbe8e2; color:#28614b; }
+.selected .song-list-icon { background:#f5d0c8; color:#a83b38; }
+.sidebar-note { background:linear-gradient(135deg, #0d2b1e, #081a13); border-color:var(--gold); }
+.song-heading h1 { color:#fff8ea; text-shadow:0 1px 0 rgba(0,0,0,.18); }
+.song-heading p,.home-intro p { color:#a9c0b4; }
+.round-action { background:#081a13; border-color:#234735; }
+.round-action:hover,.round-action.liked { background:#102c20; border-color:var(--gold); color:var(--gold-soft); }
+.song-controls { background:linear-gradient(135deg, #0a2118, #07170f); border-color:#234735; }
+.control-group button,.font-control button { background:#123b2a; border-color:#376a53; }
+.control-group button:hover,.font-control button:hover { background:#1a4c38; border-color:var(--gold); }
+.lyrics-card { background:linear-gradient(135deg, #050f0b, #030a07); border-color:#234735; }
+.lyrics-sheet { background:transparent; }
+.chord-line,.lyrics { color:#f6f0e4; }
+.chords { color:#f2c75f; text-shadow:0 0 12px rgba(226,185,93,.12); }
+.lyric-section h3 { color:#e18476; text-shadow:0 0 12px rgba(225,132,118,.12); }
+.end-mark { color:#f1d28a; }
+.home-song-card,
+.home-song-card.card-0,
+.home-song-card.card-1,
+.home-song-card.card-2,
+.home-song-card.card-3,
+.home-song-card.card-4 { background:linear-gradient(135deg, #0a2118, #07170f); border-color:#234735; }
+.home-song-card:hover { background:#102c20; border-color:#47765b; }
+.home-card-icon { background:#dbe8e2; color:#28614b; }
+.home-card-title { color:#fff8ea; }
+.home-card-artist { color:#a9c0b4; }
+.home-card-key { color:#f1d28a; }
+.home-card-arrow { color:#f1d28a; }
+.mobile-bottom { background:rgba(6,21,15,.98); border-color:#234735; }
+.settings-panel { background:#0d2a20; border-color:#285844; }
+.toast { background:#572c2b; border-color:#d24f4a; }
+.songbook-app.dark .lyrics-card { background:linear-gradient(135deg, #050f0b, #030a07); }

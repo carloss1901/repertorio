@@ -1,5 +1,5 @@
 ﻿import { useEffect, useState } from 'react'
-import { ArrowLeft, BookOpen, ChevronRight, Menu, Minus, Moon, Music2, Plus, Share2, SlidersHorizontal, Sparkles, Sun } from 'lucide-react'
+import { ArrowLeft, BookOpen, ChevronRight, Menu, Minus, Music2, Plus, Share2, SlidersHorizontal, Sparkles } from 'lucide-react'
 
 const songs = [
   { title: 'Luz en el portal', artist: 'Villancicos', key: 'G', tags: ['Navidad', 'Fácil'], tone: 'G' },
@@ -176,7 +176,6 @@ function App() {
   const [mobileMenu, setMobileMenu] = useState(false)
   const [sidebarHidden, setSidebarHidden] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
-  const [darkMode, setDarkMode] = useState(() => window.localStorage.getItem('villancicos-theme') === 'dark')
   const [toast, setToast] = useState('')
   useEffect(() => {
     const syncSongFromUrl = () => { setIsHome(window.location.hash === '#inicio'); setActiveSong(songFromLocation()) }
@@ -185,10 +184,6 @@ function App() {
     if (!window.location.hash) window.history.replaceState(null, '', `#${slugify(songs[0].title)}`)
     return () => { window.removeEventListener('hashchange', syncSongFromUrl); window.removeEventListener('popstate', syncSongFromUrl) }
   }, [])
-  useEffect(() => {
-    window.localStorage.setItem('villancicos-theme', darkMode ? 'dark' : 'light')
-    document.documentElement.classList.toggle('dark-mode', darkMode)
-  }, [darkMode])
   const activeSections = activeSong.title === 'He decidido seguir a Cristo' ? decidedSections : activeSong.title === 'Hallé un Buen Amigo' ? halleSections : activeSong.title === 'Cuando Allá Se Pase Lista' ? listaSections : sections
   const notify = (message) => { setToast(message); window.setTimeout(() => setToast(''), 2200) }
   const selectSong = (song) => { setActiveSong(song); setIsHome(false); setMobileMenu(false); setTranspose(0); window.history.pushState(null, '', `#${slugify(song.title)}`); window.scrollTo({ top: 0, behavior: 'smooth' }) }
@@ -198,12 +193,11 @@ function App() {
 
   const toggleSidebar = () => { if (window.innerWidth <= 680) setMobileMenu((value) => !value); else setSidebarHidden((value) => !value) }
 
-  return <div className={`songbook-app ${darkMode ? 'dark' : ''} ${!showChords ? 'lyrics-mode' : ''} ${sidebarHidden ? 'sidebar-hidden' : ''}`}>
+  return <div className={`songbook-app ${!showChords ? 'lyrics-mode' : ''} ${sidebarHidden ? 'sidebar-hidden' : ''}`}>
     <header className="app-header">
       <div className="header-brand"><span className="brand-mark">✦</span><span>villancicos<span className="brand-dot">.</span></span></div>
       <button className="mobile-menu-button" onClick={toggleSidebar} aria-label="Mostrar u ocultar canciones"><Menu size={21} /></button>
       {!showChords && <div className="lyrics-mode-actions"><div className="lyrics-font-controls"><button onClick={() => setFontScale((value) => Math.max(14, value - 2))} aria-label="Reducir tamaño de letra">A−</button><button onClick={() => setFontScale((value) => Math.min(30, value + 2))} aria-label="Aumentar tamaño de letra">A+</button></div><button className="lyrics-exit" onClick={() => setShowChords(true)}><ArrowLeft size={16} /> <span>Volver a acordes</span></button></div>}
-      <button className="theme-toggle" onClick={() => setDarkMode((value) => !value)} aria-label={darkMode ? 'Activar modo claro' : 'Activar modo oscuro'}>{darkMode ? <Sun size={19} /> : <Moon size={19} />}</button>
     </header>
     <div className="songbook-layout">
       <aside className={`song-list-sidebar ${mobileMenu ? 'open' : ''}`}>
