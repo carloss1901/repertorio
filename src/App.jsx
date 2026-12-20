@@ -42,9 +42,7 @@ const sections = [
 ]
 
 const decidedSections = [
-  { label: 'INTRO', lines: [
-    { chords: '', text: 'Intro: C' },
-  ] },
+  { label: 'INTRO: C', lines: [] },
   { label: 'VERSO 1', lines: [
     { chords: 'C', text: 'He decidido seguir a Cristo' },
     { chords: 'F                    C', text: 'He decidido seguir a Cristo' },
