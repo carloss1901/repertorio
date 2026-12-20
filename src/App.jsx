@@ -1,5 +1,5 @@
 ﻿import { useEffect, useState } from 'react'
-import { BookOpen, ChevronRight, Menu, Minus, Moon, Music2, Plus, Share2, Sparkles, Sun } from 'lucide-react'
+import { BookOpen, ChevronRight, Menu, Minus, Moon, Music2, Plus, Share2, SlidersHorizontal, Sparkles, Sun } from 'lucide-react'
 
 const songs = [
   { title: 'Luz en el portal', artist: 'Villancicos', key: 'G', tags: ['Navidad', 'Fácil'], tone: 'G' },
@@ -107,8 +107,9 @@ function App() {
   const [showChords, setShowChords] = useState(true)
   const [fontScale, setFontScale] = useState(18)
   const [transpose, setTranspose] = useState(0)
-  const [notation, setNotation] = useState('american')
+  const [notation] = useState('american')
   const [mobileMenu, setMobileMenu] = useState(false)
+  const [settingsOpen, setSettingsOpen] = useState(false)
   const [darkMode, setDarkMode] = useState(() => window.localStorage.getItem('villancicos-theme') === 'dark')
   const [toast, setToast] = useState('')
   useEffect(() => {
@@ -145,13 +146,14 @@ function App() {
       <main className={isHome ? 'home-page-shell' : 'song-page'}>
       {isHome ? <HomeScreen onSelectSong={selectSong} /> : <>
         <section className="song-heading"><div className="song-heading-copy"><h1>{activeSong.title}</h1><p>{activeSong.artist}</p></div><div className="song-heading-actions"><button className="round-action" onClick={() => notify('Enlace copiado')} aria-label="Compartir"><Share2 size={18} /></button></div></section>
-        <div className="song-controls"><div className="control-group tone-control"><span>Tono</span><button onClick={() => changeTranspose(-1)} aria-label="Bajar medio tono"><Minus size={14} /></button><strong>{formatChord(toneRoot, notation)}</strong><button onClick={() => changeTranspose(1)} aria-label="Subir medio tono"><Plus size={14} /></button></div><div className="control-divider" /><button className={`notation-toggle ${notation === 'american' ? 'on' : ''}`} onClick={() => setNotation((value) => value === 'american' ? 'latin' : 'american')}><span>{notation === 'american' ? 'C' : 'DO'}</span> {notation === 'american' ? 'Americana' : 'Latina'}</button><div className="control-divider" /><button className="control-toggle" onClick={() => setShowChords((value) => !value)}><Music2 size={16} /> {showChords ? 'Ocultar acordes' : 'Mostrar acordes'}</button></div>
+        <div className="song-controls"><div className="control-group tone-control"><span>Tono</span><button onClick={() => changeTranspose(-1)} aria-label="Bajar medio tono"><Minus size={14} /></button><strong>{formatChord(toneRoot, notation)}</strong><button onClick={() => changeTranspose(1)} aria-label="Subir medio tono"><Plus size={14} /></button></div><div className="control-divider" /><button className="control-toggle" onClick={() => setShowChords((value) => !value)}><Music2 size={16} /> {showChords ? 'Ocultar acordes' : 'Mostrar acordes'}</button><div className="font-control"><button onClick={() => setFontScale((value) => Math.max(14, value - 2))} aria-label="Reducir tamaño de letra">A−</button><button onClick={() => setFontScale((value) => Math.min(30, value + 2))} aria-label="Aumentar tamaño de letra">A+</button></div></div>
         <article className="lyrics-card"><div className="lyrics-sheet">{activeSections.map((section, index) => <section className="lyric-section" key={`${section.label}-${index}`}><h3>{section.label}</h3>{section.lines.map((line, lineIndex) => <ChordLine key={`${section.label}-${lineIndex}`} line={line} showChords={showChords} fontScale={fontScale} transpose={transpose} notation={notation} />)}</section>)}<div className="end-mark">✦</div></div></article>
         <div className="song-navigation"><button onClick={() => notify('Esta es la primera canción')}><ChevronRight size={17} className="flip" /> Anterior</button><button onClick={() => selectSong(songs[(songs.findIndex((song) => song.title === activeSong.title) + 1) % songs.length])}>Siguiente <ChevronRight size={17} /></button></div>
       </>}
       </main>
     </div>
-    <footer className="mobile-bottom"><button onClick={goHome}><BookOpen size={19} /><span>Cancionero</span></button></footer>
+    {settingsOpen && <div className="settings-panel"><div className="settings-panel-header"><strong>Ajustes</strong><button onClick={() => setSettingsOpen(false)} aria-label="Cerrar ajustes">×</button></div><span>Tamaño de letra</span><div className="settings-font-controls"><button onClick={() => setFontScale((value) => Math.max(14, value - 2))}>A−</button><strong>{fontScale}px</strong><button onClick={() => setFontScale((value) => Math.min(30, value + 2))}>A+</button></div></div>}
+    <footer className="mobile-bottom"><button onClick={goHome}><BookOpen size={19} /><span>Cancionero</span></button><button className={settingsOpen ? 'active' : ''} onClick={() => setSettingsOpen((value) => !value)}><SlidersHorizontal size={19} /><span>Ajustes</span></button></footer>
     {toast && <div className="toast">✦ {toast}</div>}
   </div>
 }
