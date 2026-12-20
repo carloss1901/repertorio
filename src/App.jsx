@@ -1,5 +1,5 @@
 ﻿import { useEffect, useState } from 'react'
-import { BookOpen, ChevronRight, Home, Menu, Minus, Moon, Music2, Plus, Share2, Sparkles, Sun } from 'lucide-react'
+import { BookOpen, ChevronRight, Menu, Minus, Moon, Music2, Plus, Share2, Sparkles, Sun } from 'lucide-react'
 
 const songs = [
   { title: 'Luz en el portal', artist: 'Villancicos', key: 'G', tags: ['Navidad', 'Fácil'], tone: 'G' },
@@ -42,11 +42,37 @@ const sections = [
 ]
 
 const decidedSections = [
-  { label: 'CORO', lines: [
-    { chords: 'C', text: 'Intro:' },
+  { label: 'INTRO', lines: [
+    { chords: '', text: 'Intro: C' },
+  ] },
+  { label: 'VERSO 1', lines: [
     { chords: 'C', text: 'He decidido seguir a Cristo' },
     { chords: 'F                    C', text: 'He decidido seguir a Cristo' },
     { chords: 'C        E7              Am', text: 'He decidido seguir a Cristo' },
+    { chords: '          C         G      C', text: 'No vuelvo atrás, no vuelvo atrás' },
+  ] },
+  { label: 'VERSO 2', lines: [
+    { chords: 'C', text: 'La cruz delante, el mundo atrás' },
+    { chords: 'F                    C', text: 'La cruz delante, el mundo atrás' },
+    { chords: 'C        E7              Am', text: 'La cruz delante, el mundo atrás' },
+    { chords: '          C         G      C', text: 'No vuelvo atrás, no vuelvo atrás' },
+  ] },
+  { label: 'CORO', lines: [
+    { chords: 'C', text: 'El Rey de gloria me ha transformado' },
+    { chords: 'F                    C', text: 'El Rey de gloria me ha transformado' },
+    { chords: 'C        E7              Am', text: 'El Rey de gloria me ha transformado' },
+    { chords: '          C         G      C', text: 'No vuelvo atrás, no vuelvo atrás' },
+  ] },
+  { label: 'VERSO 3', lines: [
+    { chords: 'C', text: 'Aunque ninguno vaya conmigo' },
+    { chords: 'F                    C', text: 'Aunque ninguno vaya conmigo' },
+    { chords: 'C        E7              Am', text: 'Aunque ninguno vaya conmigo' },
+    { chords: '          C         G      C', text: 'Yo sigo a Cristo, no vuelvo atrás' },
+  ] },
+  { label: 'VERSO 4', lines: [
+    { chords: 'C', text: 'La vida vieja ya he dejado' },
+    { chords: 'F                    C', text: 'La vida vieja ya he dejado' },
+    { chords: 'C        E7              Am', text: 'La vida vieja ya he dejado' },
     { chords: '          C         G      C', text: 'No vuelvo atrás, no vuelvo atrás' },
   ] },
 ]
@@ -114,13 +140,12 @@ function App() {
     <div className="songbook-layout">
       <aside className={`song-list-sidebar ${mobileMenu ? 'open' : ''}`}>
         <div className="sidebar-title"><div><span className="eyebrow">MI CANCIONERO</span><h2>Mis canciones</h2></div><button onClick={() => notify('Nueva colección próximamente')} aria-label="Nueva colección"><Plus size={17} /></button></div>
-        <div className="collection-tabs"><button className="selected">Todas <span>{songs.length}</span></button><button>Favoritas <span>1</span></button></div>
-        <div className="song-list">{songs.map((song) => <button className={`song-list-item ${song.title === activeSong.title ? 'selected' : ''}`} key={song.title} onClick={() => selectSong(song)}><span className="song-list-icon"><Music2 size={15} /></span><span className="song-list-copy"><strong>{song.title}</strong><small>{song.artist}</small></span><span className="song-key">{song.key}</span></button>)}</div>
-        <div className="sidebar-note"><Sparkles size={16} /><span><strong>Tu repertorio</strong><small>{songs.length} canciones guardadas</small></span></div>
+        <div className="collection-tabs"><button className="selected">Todas <span>1</span></button><button>Favoritas <span>1</span></button></div>
+        <div className="song-list">{songs.filter((song) => song.title === 'He decidido seguir a Cristo').map((song) => <button className={`song-list-item ${song.title === activeSong.title ? 'selected' : ''}`} key={song.title} onClick={() => selectSong(song)}><span className="song-list-icon"><Music2 size={15} /></span><span className="song-list-copy"><strong>{song.title}</strong><small>{song.artist}</small></span><span className="song-key">{song.key}</span></button>)}</div>
+        <div className="sidebar-note"><Sparkles size={16} /><span><strong>Tu repertorio</strong><small>1 canción guardada</small></span></div>
       </aside>
       <main className={isHome ? 'home-page-shell' : 'song-page'}>
       {isHome ? <HomeScreen onSelectSong={selectSong} /> : <>
-        <div className="breadcrumbs"><button onClick={() => notify('Estás en tu cancionero')}><Home size={14} /> Inicio</button><ChevronRight size={13} /><span>Villancicos</span><ChevronRight size={13} /><span>{activeSong.title}</span></div>
         <section className="song-heading"><div className="song-heading-copy"><h1>{activeSong.title}</h1><p>{activeSong.artist}</p></div><div className="song-heading-actions"><button className="round-action" onClick={() => notify('Enlace copiado')} aria-label="Compartir"><Share2 size={18} /></button></div></section>
         <div className="song-controls"><div className="control-group tone-control"><span>Tono</span><button onClick={() => changeTranspose(-1)} aria-label="Bajar medio tono"><Minus size={14} /></button><strong>{formatChord(toneRoot, notation)}</strong><button onClick={() => changeTranspose(1)} aria-label="Subir medio tono"><Plus size={14} /></button></div><div className="control-divider" /><button className={`notation-toggle ${notation === 'american' ? 'on' : ''}`} onClick={() => setNotation((value) => value === 'american' ? 'latin' : 'american')}><span>{notation === 'american' ? 'C' : 'DO'}</span> {notation === 'american' ? 'Americana' : 'Latina'}</button><div className="control-divider" /><button className="control-toggle" onClick={() => setShowChords((value) => !value)}><Music2 size={16} /> {showChords ? 'Ocultar acordes' : 'Mostrar acordes'}</button></div>
         <article className="lyrics-card"><div className="lyrics-sheet">{activeSections.map((section, index) => <section className="lyric-section" key={`${section.label}-${index}`}><h3>{section.label}</h3>{section.lines.map((line, lineIndex) => <ChordLine key={`${section.label}-${lineIndex}`} line={line} showChords={showChords} fontScale={fontScale} transpose={transpose} notation={notation} />)}</section>)}<div className="end-mark">✦</div></div></article>
@@ -134,5 +159,8 @@ function App() {
 }
 
 export default App
+
+
+
 
 
