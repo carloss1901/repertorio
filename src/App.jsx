@@ -10,6 +10,7 @@ const songs = [
   { title: 'He decidido seguir a Cristo', artist: 'Tradicional', key: 'C', tags: ['Adoración'], tone: 'C' },
   { title: 'Hallé un Buen Amigo', artist: 'Tradicional', key: 'C', tags: ['Himno'], tone: 'C' },
   { title: 'Cuando Allá Se Pase Lista', artist: 'Himnos Antiguos', key: 'Bb', tags: ['Gospel'], tone: 'Bb' },
+  { title: 'No Puede el Mundo Ser Mi Hogar', artist: 'Tradicional', key: 'C', tags: ['Gospel'], tone: 'C' },
 ]
 
 const slugify = (value) => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
@@ -151,6 +152,33 @@ const listaSections = [
     { chords: ' '.repeat(9) + 'Bb' + ' '.repeat(12) + 'Eb' + ' '.repeat(11) + 'Bb' + ' '.repeat(6) + 'F' + ' '.repeat(6) + 'Bb', text: 'Señor yo quiero estar allá cuando la iglesia marche ya.' },
   ] },
 ]
+
+const hogarSections = [
+  { label: 'VERSO 1', lines: [
+    { chords: '   G7' + ' '.repeat(20) + 'C', text: 'La senda ancha dejaré' },
+    { chords: '   G7' + ' '.repeat(20) + 'C', text: 'Yo quiero por la angosta andar' },
+    { chords: '     G7' + ' '.repeat(19) + 'C' + '   A7', text: 'Y muchos no sabrán por qué' },
+    { chords: '   Dm' + ' '.repeat(7) + 'G7' + ' '.repeat(12) + 'C', text: 'Con Cristo en Sion voy a reinar' },
+  ] },
+  { label: 'CORO', lines: [
+    { chords: '   G7' + ' '.repeat(20) + 'C', text: 'No puede el mundo ser mi hogar' },
+    { chords: '   G7' + ' '.repeat(20) + 'C', text: 'No puede el mundo ser mi hogar' },
+    { chords: '     G7' + ' '.repeat(19) + 'C' + '   A7', text: 'Pues solo peregrino soy' },
+    { chords: '   Dm' + ' '.repeat(7) + 'G7' + ' '.repeat(12) + 'C', text: 'No puede el mundo ser mi hogar' },
+  ] },
+  { label: 'VERSO 2', lines: [
+    { chords: '   G7' + ' '.repeat(20) + 'C', text: 'Algunos quieren verme ir' },
+    { chords: '   G7' + ' '.repeat(20) + 'C', text: 'Por el sendero de maldad' },
+    { chords: '     G7' + ' '.repeat(19) + 'C' + '   A7', text: 'Por él no puedo su llamar' },
+    { chords: '   Dm' + ' '.repeat(7) + 'G7' + ' '.repeat(12) + 'C', text: 'Pues voy con Cristo a reinar' },
+  ] },
+  { label: 'VERSO 3', lines: [
+    { chords: '   G7' + ' '.repeat(20) + 'C', text: 'Oh ven conmigo pecador' },
+    { chords: '   G7' + ' '.repeat(20) + 'C', text: 'Y sigue en pos del Salvador' },
+    { chords: '     G7' + ' '.repeat(19) + 'C' + '   A7', text: 'Por qué no quieres tú buscar' },
+    { chords: '   Dm' + ' '.repeat(7) + 'G7' + ' '.repeat(12) + 'C', text: 'La hermosa tierra más allá' },
+  ] },
+]
 const NOTE_INDEX = { C: 0, 'C#': 1, Db: 1, D: 2, 'D#': 3, Eb: 3, E: 4, F: 5, 'F#': 6, Gb: 6, G: 7, 'G#': 8, Ab: 8, A: 9, 'A#': 10, Bb: 10, B: 11 }
 const AMERICAN_NOTES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B']
 const FLAT_NOTES = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B']
@@ -177,7 +205,7 @@ function ChordLine({ line, showChords, fontScale, transpose, notation }) {
 function HomeScreen({ onSelectSong }) {
   return <section className="home-screen">
     <div className="home-intro"><span className="eyebrow">MI CANCIONERO</span><h1>Elige una canción<br /><em>y empieza a cantar.</em></h1><p>Tu repertorio de letras y acordes, siempre a mano.</p></div>
-    <div className="home-card-grid">{songs.filter((song) => ['He decidido seguir a Cristo', 'Hallé un Buen Amigo', 'Cuando Allá Se Pase Lista'].includes(song.title)).map((song, index) => <button className={`home-song-card card-${index % 5}`} key={song.title} onClick={() => onSelectSong(song)}><span className="home-card-icon"><Music2 size={20} /></span><span className="home-card-title">{song.title}</span><span className="home-card-artist">{song.artist}</span><span className="home-card-key">{song.key}</span><ChevronRight size={17} className="home-card-arrow" /></button>)}</div>
+    <div className="home-card-grid">{songs.filter((song) => ['He decidido seguir a Cristo', 'Hallé un Buen Amigo', 'Cuando Allá Se Pase Lista', 'No Puede el Mundo Ser Mi Hogar'].includes(song.title)).map((song, index) => <button className={`home-song-card card-${index % 5}`} key={song.title} onClick={() => onSelectSong(song)}><span className="home-card-icon"><Music2 size={20} /></span><span className="home-card-title">{song.title}</span><span className="home-card-artist">{song.artist}</span><span className="home-card-key">{song.key}</span><ChevronRight size={17} className="home-card-arrow" /></button>)}</div>
   </section>
 }
 
@@ -204,7 +232,7 @@ function App() {
     window.localStorage.setItem('villancicos-theme', darkMode ? 'dark' : 'light')
     document.documentElement.classList.toggle('dark-mode', darkMode)
   }, [darkMode])
-  const activeSections = activeSong.title === 'He decidido seguir a Cristo' ? decidedSections : activeSong.title === 'Hallé un Buen Amigo' ? halleSections : activeSong.title === 'Cuando Allá Se Pase Lista' ? listaSections : sections
+  const activeSections = activeSong.title === 'He decidido seguir a Cristo' ? decidedSections : activeSong.title === 'Hallé un Buen Amigo' ? halleSections : activeSong.title === 'Cuando Allá Se Pase Lista' ? listaSections : activeSong.title === 'No Puede el Mundo Ser Mi Hogar' ? hogarSections : sections
   const notify = (message) => { setToast(message); window.setTimeout(() => setToast(''), 2200) }
   const selectSong = (song) => { setActiveSong(song); setIsHome(false); setMobileMenu(false); setTranspose(0); window.history.pushState(null, '', `#${slugify(song.title)}`); window.scrollTo({ top: 0, behavior: 'smooth' }) }
   const goHome = () => { setIsHome(true); setMobileMenu(false); window.history.pushState(null, '', '#inicio'); window.scrollTo({ top: 0, behavior: 'smooth' }) }
@@ -223,9 +251,9 @@ function App() {
     <div className="songbook-layout">
       <aside className={`song-list-sidebar ${mobileMenu ? 'open' : ''}`}>
         <div className="sidebar-title"><div><span className="eyebrow">MI CANCIONERO</span><h2>Mis canciones</h2></div><button onClick={() => notify('Nueva colección próximamente')} aria-label="Nueva colección"><Plus size={17} /></button></div>
-        <div className="collection-tabs"><button className="selected">Todas <span>3</span></button><button>Favoritas <span>1</span></button></div>
-        <div className="song-list">{songs.filter((song) => ['He decidido seguir a Cristo', 'Hallé un Buen Amigo', 'Cuando Allá Se Pase Lista'].includes(song.title)).map((song) => <button className={`song-list-item ${song.title === activeSong.title ? 'selected' : ''}`} key={song.title} onClick={() => selectSong(song)}><span className="song-list-icon"><Music2 size={15} /></span><span className="song-list-copy"><strong>{song.title}</strong><small>{song.artist}</small></span><span className="song-key">{song.key}</span></button>)}</div>
-        <div className="sidebar-note"><Sparkles size={16} /><span><strong>Tu repertorio</strong><small>3 canciones guardadas</small></span></div>
+        <div className="collection-tabs"><button className="selected">Todas <span>4</span></button><button>Favoritas <span>1</span></button></div>
+        <div className="song-list">{songs.filter((song) => ['He decidido seguir a Cristo', 'Hallé un Buen Amigo', 'Cuando Allá Se Pase Lista', 'No Puede el Mundo Ser Mi Hogar'].includes(song.title)).map((song) => <button className={`song-list-item ${song.title === activeSong.title ? 'selected' : ''}`} key={song.title} onClick={() => selectSong(song)}><span className="song-list-icon"><Music2 size={15} /></span><span className="song-list-copy"><strong>{song.title}</strong><small>{song.artist}</small></span><span className="song-key">{song.key}</span></button>)}</div>
+        <div className="sidebar-note"><Sparkles size={16} /><span><strong>Tu repertorio</strong><small>4 canciones guardadas</small></span></div>
       </aside>
       <main className={isHome ? 'home-page-shell' : 'song-page'}>
       {isHome ? <HomeScreen onSelectSong={selectSong} /> : <>
