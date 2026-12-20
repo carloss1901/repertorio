@@ -183,7 +183,7 @@ function HomeScreen({ onSelectSong }) {
 
 function App() {
   const [activeSong, setActiveSong] = useState(() => songFromLocation())
-  const [isHome, setIsHome] = useState(() => window.location.hash === '#inicio')
+  const [isHome, setIsHome] = useState(() => !window.location.hash || window.location.hash === '#inicio')
   const [showChords, setShowChords] = useState(true)
   const [fontScale, setFontScale] = useState(18)
   const [transpose, setTranspose] = useState(0)
@@ -197,7 +197,7 @@ function App() {
     const syncSongFromUrl = () => { setIsHome(window.location.hash === '#inicio'); setActiveSong(songFromLocation()) }
     window.addEventListener('hashchange', syncSongFromUrl)
     window.addEventListener('popstate', syncSongFromUrl)
-    if (!window.location.hash) window.history.replaceState(null, '', `#${slugify(songs[0].title)}`)
+    if (!window.location.hash) window.history.replaceState(null, '', '#inicio')
     return () => { window.removeEventListener('hashchange', syncSongFromUrl); window.removeEventListener('popstate', syncSongFromUrl) }
   }, [])
   useEffect(() => {
